@@ -26,9 +26,18 @@ fn creates_lists_and_extracts_via_cli() {
 
     Command::cargo_bin("cli-tar")
         .unwrap()
-        .args(["extract", "-f", archive.to_str().unwrap(), "-C", out_dir.to_str().unwrap()])
+        .args([
+            "extract",
+            "-f",
+            archive.to_str().unwrap(),
+            "-C",
+            out_dir.to_str().unwrap(),
+        ])
         .assert()
         .success();
 
-    assert_eq!(std::fs::read_to_string(out_dir.join("note.txt")).unwrap(), "archive test content");
+    assert_eq!(
+        std::fs::read_to_string(out_dir.join("note.txt")).unwrap(),
+        "archive test content"
+    );
 }

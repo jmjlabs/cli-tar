@@ -7,7 +7,11 @@ use clap::{Parser, Subcommand};
 use cli_tar::{create_archive, extract_archive, list_archive};
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-tar", version, about = "POSIX USTAR tape archive creator, lister, and extractor")]
+#[command(
+    name = "cli-tar",
+    version,
+    about = "POSIX USTAR tape archive creator, lister, and extractor"
+)]
 struct Cli {
     #[command(subcommand)]
     command: Commands,

@@ -58,13 +58,21 @@ impl TarHeader {
         let computed_chk: u64 = block
             .iter()
             .enumerate()
-            .map(|(i, &b)| if (148..156).contains(&i) { b' ' as u64 } else { b as u64 })
+            .map(|(i, &b)| {
+                if (148..156).contains(&i) {
+                    b' ' as u64
+                } else {
+                    b as u64
+                }
+            })
             .sum();
 
         if stored_chk != computed_chk {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
-                format!("tar header checksum mismatch: stored={stored_chk}, computed={computed_chk}"),
+                format!(
+                    "tar header checksum mismatch: stored={stored_chk}, computed={computed_chk}"
+                ),
             ));
         }
 
@@ -152,7 +160,11 @@ fn append_path<W: Write>(writer: &mut W, path: &Path) -> io::Result<()> {
         .replace('\\', "/");
 
     if meta.is_dir() {
-        let dir_name = if name.ends_with('/') { name } else { format!("{name}/") };
+        let dir_name = if name.ends_with('/') {
+            name
+        } else {
+            format!("{name}/")
+        };
         let hdr = TarHeader {
             name: dir_name,
             mode: 0o755,
@@ -260,7 +272,10 @@ fn read_block<R: Read>(reader: &mut R, block: &mut [u8; BLOCK_SIZE]) -> io::Resu
             return if read_so_far == 0 {
                 Ok(false)
             } else {
-                Err(io::Error::new(io::ErrorKind::UnexpectedEof, "truncated tar block"))
+                Err(io::Error::new(
+                    io::ErrorKind::UnexpectedEof,
+                    "truncated tar block",
+                ))
             };
         }
         read_so_far += n;
@@ -294,7 +309,10 @@ mod tests {
 
         let dst = tempdir().unwrap();
         extract_archive(Cursor::new(&archive), dst.path()).unwrap();
-        assert_eq!(fs::read(dst.path().join("hello.txt")).unwrap(), b"tar payload 12345");
+        assert_eq!(
+            fs::read(dst.path().join("hello.txt")).unwrap(),
+            b"tar payload 12345"
+        );
     }
 
     #[test]

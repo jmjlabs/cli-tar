@@ -47,7 +47,10 @@ pub fn build_and_inspect_tar(entries_text: &str) -> String {
         match hdr.encode() {
             Ok(block) => archive.extend_from_slice(&block),
             Err(e) => {
-                return format!("{\"ok\":false,\"error\":\"{}\"}", escape_json(&e.to_string()));
+                return format!(
+                    "{\"ok\":false,\"error\":\"{}\"}",
+                    escape_json(&e.to_string())
+                );
             }
         }
         archive.extend_from_slice(data);
@@ -62,16 +65,16 @@ pub fn build_and_inspect_tar(entries_text: &str) -> String {
     let headers = match list_archive(Cursor::new(&archive)) {
         Ok(h) => h,
         Err(e) => {
-            return format!("{\"ok\":false,\"error\":\"{}\"}", escape_json(&e.to_string()));
+            return format!(
+                "{\"ok\":false,\"error\":\"{}\"}",
+                escape_json(&e.to_string())
+            );
         }
     };
 
     let mut report = String::new();
     for h in &headers {
-        report.push_str(&format!(
-            "{:04o}  {:>8}  {}\n",
-            h.mode, h.size, h.name
-        ));
+        report.push_str(&format!("{:04o}  {:>8}  {}\n", h.mode, h.size, h.name));
     }
     report.push_str(&format!(
         "\n--- USTAR archive stats ---\nentries       : {file_count}\ntotal bytes   : {} ({} x 512-byte blocks)\n",
