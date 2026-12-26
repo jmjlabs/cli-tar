@@ -48,7 +48,7 @@ pub fn build_and_inspect_tar(entries_text: &str) -> String {
             Ok(block) => archive.extend_from_slice(&block),
             Err(e) => {
                 return format!(
-                    "{\"ok\":false,\"error\":\"{}\"}",
+                    "{{\"ok\":false,\"error\":\"{}\"}}",
                     escape_json(&e.to_string())
                 );
             }
@@ -66,7 +66,7 @@ pub fn build_and_inspect_tar(entries_text: &str) -> String {
         Ok(h) => h,
         Err(e) => {
             return format!(
-                "{\"ok\":false,\"error\":\"{}\"}",
+                "{{\"ok\":false,\"error\":\"{}\"}}",
                 escape_json(&e.to_string())
             );
         }
@@ -83,7 +83,7 @@ pub fn build_and_inspect_tar(entries_text: &str) -> String {
     ));
 
     format!(
-        "{\"ok\":true,\"entries\":{},\"bytes\":{},\"blocks\":{},\"report\":\"{}\"}",
+        "{{\"ok\":true,\"entries\":{},\"bytes\":{},\"blocks\":{},\"report\":\"{}\"}}",
         headers.len(),
         archive.len(),
         archive.len() / BLOCK_SIZE,
