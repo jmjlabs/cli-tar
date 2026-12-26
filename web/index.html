@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-tar — POSIX USTAR Archive Encoder & Inspector | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly)</div>
+      <h1>cli-tar</h1>
+      <p class="subtitle">Encodes virtual files into 512-byte POSIX USTAR header + padded payload blocks with unsigned byte checksums, then decodes and lists them back.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Virtual Entries (path:content)</span><span>USTAR 512B</span></div>
+      <div class="field-group">
+        <label for="inputText">Archive Entries</label>
+        <textarea id="inputText" spellcheck="false">hello.txt:tar payload 12345
+docs/readme.md:# Project Notes
+config/app.toml:port = 8080
+</textarea>
+      </div>
+      <button id="runBtn" type="button" class="btn-primary">Build &amp; List Tar</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>USTAR Listing</span><span>Checksum Verified</span></div>
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">Entries</div><div id="mEntries" class="metric-val">0</div></div>
+        <div class="metric-card"><div class="metric-label">Archive Bytes</div><div id="mBytes" class="metric-val">0</div></div>
+        <div class="metric-card"><div class="metric-label">512B Blocks</div><div id="mBlocks" class="metric-val">0</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-tar">github.com/jmjlabs/cli-tar</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -2,6 +2,9 @@ use std::fs::{self, File};
 use std::io::{self, Read, Write};
 use std::path::{Component, Path, PathBuf};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 pub const BLOCK_SIZE: usize = 512;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
