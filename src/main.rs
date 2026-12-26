@@ -47,7 +47,17 @@ enum Commands {
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
-    let res: io::Result<()> = match cli.command {
+    match run(cli) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(err) => {
+            eprintln!("cli-tar: {err}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+fn run(cli: Cli) -> io::Result<()> {
+    match cli.command {
         Commands::Create { file, inputs } => {
             if file == "-" {
                 let stdout = io::stdout();
@@ -80,14 +90,6 @@ fn main() -> ExitCode {
                 extract_archive(BufReader::new(File::open(&file)?), &directory)?;
             }
             Ok(())
-        }
-    };
-
-    match res {
-        Ok(()) => ExitCode::SUCCESS,
-        Err(err) => {
-            eprintln!("cli-tar: {err}");
-            ExitCode::FAILURE
         }
     }
 }
